@@ -45,11 +45,15 @@ jobs:
         with: {name: "deb-${{ matrix.arch }}"}
       - name: Build live ISO
         run: |
-          mkdir -p iso/config/package-lists iso/config/packages.chroot iso/config/includes.chroot/etc/xdg/autostart
+          mkdir -p iso/config/package-lists iso/config/packages.chroot iso/config/includes.chroot/etc/profile.d iso/config/includes.chroot/usr/local/bin
           cp *.deb iso/config/packages.chroot/
-          echo "xorg xfce4 lightdm sudo" > iso/config/package-lists/desktop.list.chroot
-          printf '[Desktop Entry]\nType=Application\nName=tikira1n\nExec=sudo -E /usr/bin/tikira1n\n' \
-            > iso/config/includes.chroot/etc/xdg/autostart/tikira1n.desktop
+          echo "xserver-xorg xinit openbox sudo fonts-dejavu" > iso/config/package-lists/kiosk.list.chroot
+          # live-config tự đăng nhập ở tty1, từ đó mở thẳng giao diện
+          printf '%s\n' 'if [ -z "$DISPLAY" ] && [ "$(tty)" = /dev/tty1 ]; then' '  exec startx /usr/local/bin/tikira1n-session' 'fi' \
+            > iso/config/includes.chroot/etc/profile.d/tikira1n-kiosk.sh
+          printf '%s\n' '#!/bin/sh' 'openbox &' 'while true; do' '  sudo -E /usr/bin/tikira1n' '  sleep 1' 'done' \
+            > iso/config/includes.chroot/usr/local/bin/tikira1n-session
+          chmod 755 iso/config/includes.chroot/usr/local/bin/tikira1n-session
           docker run --privileged -v "$PWD/iso:/w" -w /w ${{ matrix.image }} bash -c \
             "apt-get update && apt-get install -y live-build && lb config --architectures ${{ matrix.arch }} --distribution ${{ matrix.dist }} --binary-images iso-hybrid && lb build"
           mv iso/*.iso ${{ matrix.out }}
