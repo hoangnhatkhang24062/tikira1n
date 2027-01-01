@@ -6,7 +6,7 @@ case $1 in
   i386)  BIN=palera1n-linux-x86; OUT=tikira1n-cli-32bit.iso ;;
   *) exit 1 ;;
 esac
-apk add wget xz cpio grub grub-bios grub-efi xorriso mtools
+apk add wget zstd cpio grub grub-bios grub-efi xorriso mtools
 R=/tmp/rootfs; I=/tmp/iso
 mkdir -p $R/etc/apk $I/boot/grub
 cp /etc/apk/repositories $R/etc/apk/
@@ -92,12 +92,12 @@ kill $PID
 X
 chmod 755 $R/usr/local/bin/palera1n $R/usr/local/bin/ssh
 
-(cd $R && find . | cpio -o -H newc | xz -9 --check=crc32) > $I/boot/initramfs.xz
+(cd $R && find . | cpio -o -H newc | zstd -19) > $I/boot/initramfs.zst
 cat > $I/boot/grub/grub.cfg <<'X'
-set timeout=2
+set timeout=0
 menuentry "tikira1n CLI" {
   linux /boot/vmlinuz quiet loglevel=3
-  initrd /boot/initramfs.xz
+  initrd /boot/initramfs.zst
 }
 X
 grub-mkrescue -o $OUT $I
