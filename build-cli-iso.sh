@@ -38,11 +38,12 @@ mount -t devpts devpts /dev/pts
 udevd --daemon
 udevadm trigger --type=subsystems --action=add
 udevadm trigger --type=devices --action=add
-udevadm settle
+echo "[1] udev"; udevadm settle -t 5; echo "[2] usbmuxd"
 ip link set lo up
-usbmuxd
+usbmuxd -f >/dev/null 2>&1 &
+echo "[3] shell"
 dmesg -n 1
-clear
+true
 cat /etc/motd
 while true; do setsid -c sh -l; done
 X
