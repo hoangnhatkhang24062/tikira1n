@@ -11,7 +11,7 @@ R=/tmp/rootfs; I=/tmp/iso
 mkdir -p $R/etc/apk $I/boot/grub
 cp /etc/apk/repositories $R/etc/apk/
 apk add --root $R --initdb --keys-dir /etc/apk/keys --repositories-file /etc/apk/repositories \
-  alpine-base eudev usbmuxd libusbmuxd-progs libirecovery openssh-client-default linux-lts linux-firmware-none
+  alpine-base eudev usbmuxd libusbmuxd-progs openssh-client-default linux-lts linux-firmware-none
 
 cp $R/boot/vmlinuz-lts $I/boot/vmlinuz
 rm -rf $R/boot/* $R/var/cache/apk/*
@@ -73,7 +73,7 @@ while true; do
     2) $P -f -V ;;
     3) $P -f -c -V ;;
     4) printf 'Xoa jailbreak va tweak? (y/N) '; read y; [ "$y" = y ] && $P --force-revert -l ;;
-    5) irecovery -n ;;
+    5) $P -n ;;
     0) exit ;;
   esac
 done
