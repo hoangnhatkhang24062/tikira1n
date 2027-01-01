@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [tikira1n.py, build-deb.sh, .github/workflows/release.yml]
+    paths: [tikira1n.py, build-deb.sh, build-cli-iso.sh, .github/workflows/release.yml]
 permissions:
   contents: write
 jobs:
@@ -59,8 +59,21 @@ jobs:
           mv iso/*.iso ${{ matrix.out }}
       - uses: actions/upload-artifact@v4
         with: {name: "iso-${{ matrix.arch }}", path: "${{ matrix.out }}"}
+  cli:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: amd64, image: "alpine:3.25"}
+          - {arch: i386, image: "i386/alpine:3.25"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run -v "$PWD:/w" -w /w ${{ matrix.image }} sh build-cli-iso.sh ${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "cli-${{ matrix.arch }}", path: "*.iso"}
   release:
-    needs: [deb, dmg, iso]
+    needs: [deb, dmg, iso, cli]
     if: ${{ !cancelled() && needs.deb.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
