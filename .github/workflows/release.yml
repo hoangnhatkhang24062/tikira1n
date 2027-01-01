@@ -1,0 +1,58 @@
+name: release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tikira1n.py, build-deb.sh, .github/workflows/release.yml]
+permissions:
+  contents: write
+jobs:
+  deb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh build-deb.sh
+      - uses: actions/upload-artifact@v4
+        with: {name: deb, path: "*.deb"}
+  dmg:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          curl -fL -o palera1n https://github.com/palera1n/palera1n/releases/download/v2.4/palera1n-macos-universal
+          chmod +x palera1n
+          pip install pyinstaller
+          pyinstaller --windowed --name tikira1n --add-binary "palera1n:." tikira1n.py
+          hdiutil create -volname tikira1n -srcfolder dist/tikira1n.app -ov -format UDZO tikira1n.dmg
+      - uses: actions/upload-artifact@v4
+        with: {name: dmg, path: tikira1n.dmg}
+  iso:
+    needs: deb
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: deb}
+      - name: Build live ISO
+        run: |
+          mkdir -p iso/config/package-lists iso/config/packages.chroot iso/config/includes.chroot/etc/xdg/autostart
+          cp *.deb iso/config/packages.chroot/
+          echo "xorg xfce4 lightdm sudo" > iso/config/package-lists/desktop.list.chroot
+          printf '[Desktop Entry]\nType=Application\nName=tikira1n\nExec=sudo -E /usr/bin/tikira1n\n' \
+            > iso/config/includes.chroot/etc/xdg/autostart/tikira1n.desktop
+          docker run --privileged -v "$PWD/iso:/w" -w /w debian:trixie bash -c \
+            "apt-get update && apt-get install -y live-build && lb config --distribution trixie --binary-images iso-hybrid && lb build"
+          mv iso/*.iso tikira1n.iso
+      - uses: actions/upload-artifact@v4
+        with: {name: iso, path: tikira1n.iso}
+  release:
+    needs: [deb, dmg, iso]
+    if: ${{ !cancelled() && needs.deb.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: out, merge-multiple: true}
+      - run: gh release create "build-${{ github.run_number }}" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "tikira1n build ${{ github.run_number }}" --latest
+        env:
+          GH_TOKEN: ${{ github.token }}
