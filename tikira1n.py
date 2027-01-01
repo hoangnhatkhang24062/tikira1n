@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """tikira1n: giao diện cho palera1n chính thức. Chạy trên Linux: sudo tikira1n (palera1n v2.4 nhúng sẵn)"""
-import os, sys, pty, re, signal, subprocess, threading, queue
+import os, sys, shutil, pty, re, signal, subprocess, threading, queue
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import filedialog, messagebox
 
 BG, CARD, FG, DIM, ACC, RED = "#0f1117", "#1a1d27", "#f2f3f7", "#8b90a0", "#6c5cff", "#ff5c6c"
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\r")
 
 root = tk.Tk()
 root.title("tikira1n")
-root.geometry("680x860")
+root.geometry("700x930")
 root.configure(bg=BG)
 
 proc, master, timer = None, None, None
@@ -27,9 +27,57 @@ def label(text, size=10, color=DIM):
     w.pack(pady=3)
     return w
 
+STEPS = ("Nhận máy", "Recovery", "DFU", "Boot")
+# (mẫu trong log, bước đang làm, giải thích tiếng Việt)
+EVENTS = (
+    (r"waiting for devices", 0, "Đang chờ iPhone. Cắm cáp, mở khoá, bấm Tin cậy."),
+    (r"entering recovery", 1, "Đang đưa máy vào Recovery."),
+    (r"press enter when ready", 2, "Bấm «Bắt đầu DFU» rồi giữ nút theo hình."),
+    (r"entered dfu", 3, "Đã vào DFU. Đừng rút cáp."),
+    (r"booting (kernel|pongo)", 3, "Đang khởi động jailbreak…"),
+    (r"<error>", None, "Có lỗi. Bấm «Lưu log» để gửi đi nhờ xem."),
+)
+seen, runlog = set(), ""
+
+def progress(now, failed=False):
+    bar.delete("all")
+    for i, name in enumerate(STEPS):
+        x = 70 + i * 160
+        color = (RED if failed else ACC) if i == now else ("#3ecf8e" if i < now else DIM)
+        if i:
+            bar.create_line(x - 147, 16, x - 13, 16, fill="#3ecf8e" if i <= now else CARD, width=4)
+        bar.create_oval(x - 11, 5, x + 11, 27, fill=color, outline="")
+        bar.create_text(x, 16, text="✔" if i < now else str(i + 1), fill=BG, font=("Sans", 9, "bold"))
+        bar.create_text(x, 40, text=name, fill=color, font=("Sans", 9))
+
+step = -1
+
+def save_log():
+    home = os.path.expanduser("~" + os.environ.get("SUDO_USER", ""))
+    p = filedialog.asksaveasfilename(initialdir=home, initialfile="tikira1n.log")
+    if p:
+        with open(p, "w") as f:
+            f.write(log.get("1.0", "end"))
+
 def write(text):
+    global step, runlog
+    clean = ANSI.sub("", text).replace("palera1n", "tikira1n")
     log.configure(state="normal")
-    log.insert("end", ANSI.sub("", text).replace("palera1n", "tikira1n"))
+    start = log.index("end-1c linestart")
+    log.insert("end", clean)
+    for n in range(int(start.split(".")[0]), int(log.index("end-1c").split(".")[0]) + 1):
+        line = log.get(f"{n}.0", f"{n}.end")
+        for mark, tag in (("<Error>", "error"), ("<Warning>", "warn"), ("<Info>", "info"), ("$ ", "cmd")):
+            if mark in line:
+                log.tag_add(tag, f"{n}.0", f"{n}.end")
+    runlog += clean
+    for pattern, at, note in EVENTS:
+        if pattern not in seen and re.search(pattern, runlog, re.I):
+            seen.add(pattern)
+            if at is not None:
+                step = max(step, at)
+            log.insert("end", f"\n➜ {note}\n", "note")
+            progress(step, at is None)
     log.see("end")
     log.configure(state="disabled")
 
@@ -60,6 +108,10 @@ def run(args):
         return messagebox.showerror("tikira1n", str(e))
     finally:
         os.close(slave)
+    global step, runlog
+    seen.clear()
+    step, runlog = 0, ""
+    progress(step)
     write("\n$ palera1n " + " ".join(args) + "\n")
     main.configure(state="disabled", text="Đang chạy…")
     threading.Thread(target=reader, args=(proc, master), daemon=True).start()
@@ -203,6 +255,7 @@ def poll():
         if isinstance(item, tuple):
             write(f"\n[Kết thúc, mã {item[1]}]\n")
             proc = None
+            progress(step, item[1] != 0)
             main.configure(state="normal", text="▶▶  JAILBREAK  ◀◀")
         else:
             write(item)
@@ -223,6 +276,9 @@ for text, var in (("Tạo fakefs", fakefs), ("Verbose boot", verbose), ("Safe mo
 main = button(root, "▶▶  JAILBREAK  ◀◀", lambda: run(options()), ACC, font=("Sans", 18, "bold"))
 main.pack(fill="x", padx=20, pady=12)
 
+bar = tk.Canvas(root, width=620, height=52, bg=BG, highlightthickness=0)
+bar.pack()
+progress(-1)
 status = label("◌ Đang tìm thiết bị…")
 menu = tk.OptionMenu(root, chip, *CHIPS, command=show)
 menu.configure(bg=CARD, fg=FG, relief="flat", highlightthickness=0)
@@ -236,6 +292,7 @@ tools = tk.Frame(root, bg=BG)
 tools.pack(pady=4)
 for text, cmd in (("⏎ Bắt đầu DFU", start_dfu),
                   ("■ Dừng", stop), ("↺ Gỡ jailbreak", revert),
+                  ("💾 Lưu log", save_log),
                   ("⏏ Thoát Recovery", lambda: query(["irecovery", "-n"]))):
     button(tools, text, cmd).pack(side="left", padx=4)
 
@@ -244,6 +301,11 @@ log = tk.Text(root, bg=CARD, fg=DIM, relief="flat", font=("Monospace", 9),
 log.pack(fill="both", expand=True, padx=20, pady=(8, 20))
 
 label("tikira1n dựa trên palera1n (MIT)", 8)
+for tag, color in (("error", RED), ("warn", "#ffcc4d"), ("info", FG), ("cmd", ACC), ("note", "#3ecf8e")):
+    log.tag_configure(tag, foreground=color)
+# tự bật dịch vụ nhận iPhone nếu chưa chạy (Linux, cần quyền root)
+if not os.path.exists("/var/run/usbmuxd") and shutil.which("usbmuxd"):
+    subprocess.run(["usbmuxd"], capture_output=True)
 poll()
 scan()
 root.mainloop()
