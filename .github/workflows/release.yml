@@ -79,6 +79,6 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: {path: out, merge-multiple: true}
-      - run: gh release create "build-${{ github.run_number }}" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "tikira1n build ${{ github.run_number }}" --latest
+      - run: gh release create "build-${{ github.run_number }}" out/* --repo "$GITHUB_REPOSITORY" --title "tikira1n build ${{ github.run_number }}" --latest
         env:
           GH_TOKEN: ${{ github.token }}
