@@ -17,7 +17,10 @@ cp $R/boot/vmlinuz-lts $I/boot/vmlinuz
 rm -rf $R/boot/* $R/var/cache/apk/*
 # bỏ driver không cần cho jailbreak để ISO nhỏ
 K=$(ls $R/lib/modules)
-(cd $R/lib/modules/$K/kernel && rm -rf drivers/net drivers/media drivers/infiniband drivers/staging sound net/wireless net/mac80211 net/bluetooth)
+# chi giu driver USB, ban phim va ipv4 (kem module phu thuoc)
+M=$R/lib/modules/$K
+keep=$(grep -E '^kernel/(drivers/(usb/(host|core|common)|hid|input)|net/ipv4)/' $M/modules.dep | tr -d : | tr ' ' '\n' | sort -u)
+(cd $M && find kernel -type f | while read f; do echo "$keep" | grep -qxF "$f" || rm "$f"; done)
 depmod -b $R $K
 
 mkdir -p $R/usr/libexec/tikira1n $R/usr/local/bin
