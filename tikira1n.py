@@ -9,7 +9,7 @@ ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\r")
 
 root = tk.Tk()
 root.title("tikira1n")
-root.geometry("620x860")
+root.geometry("680x860")
 root.configure(bg=BG)
 
 proc, master, timer = None, None, None
@@ -99,7 +99,10 @@ def query(cmd):
     except (OSError, subprocess.TimeoutExpired):
         return ""
 
-def detect():
+entered = set()  # mỗi máy chỉ tự đưa vào Recovery một lần
+auto = tk.BooleanVar(value=True)
+
+def detect(auto_recovery):
     model = query(["ideviceinfo", "-k", "ProductType"]).strip()
     name = None
     if model:
@@ -122,6 +125,13 @@ def detect():
             if name == "A10":
                 name = "A10 (iPad)" if "PRODUCT: iPad" in info else "A10 (iPhone 7, iPod 7)"
             model = "Recovery/DFU"
+    # ideviceinfo chỉ trả lời khi đã bấm "Tin cậy"; chỉ làm với máy palera1n hỗ trợ
+    if auto_recovery and name and model != "Recovery/DFU":
+        ids = query(["idevice_id", "-l"]).split()
+        if len(ids) == 1 and ids[0] not in entered:
+            entered.add(ids[0])
+            query(["ideviceenterrecovery", ids[0]])
+            model += " → đang vào Recovery"
     found.put((name, model))
 
 def show(*_, step=None):
@@ -161,9 +171,9 @@ def scan():
             chip.set(name)
             status.configure(text=f"✔ Đã nhận: {model} · {name}")
         else:
-            status.configure(text="✖ Chưa nhận được máy, hãy tự chọn chip")
+            status.configure(text="✖ Chưa thấy máy: cắm cáp, mở khoá, bấm Tin cậy")
     if not proc:
-        threading.Thread(target=detect, daemon=True).start()
+        threading.Thread(target=detect, args=(auto.get(),), daemon=True).start()
     root.after(4000, scan)
 
 def start_dfu():
@@ -207,7 +217,7 @@ style = dict(bg=BG, fg=FG, selectcolor=CARD, activebackground=BG,
              activeforeground=FG, highlightthickness=0)
 for text, val in (("Rootless", "-l"), ("Rootful", "-f")):
     tk.Radiobutton(opts, text=text, variable=mode, value=val, **style).pack(side="left", padx=6)
-for text, var in (("Tạo fakefs", fakefs), ("Verbose boot", verbose), ("Safe mode", safe)):
+for text, var in (("Tạo fakefs", fakefs), ("Verbose boot", verbose), ("Safe mode", safe), ("Tự vào Recovery", auto)):
     tk.Checkbutton(opts, text=text, variable=var, **style).pack(side="left", padx=6)
 
 main = button(root, "▶▶  JAILBREAK  ◀◀", lambda: run(options()), ACC, font=("Sans", 18, "bold"))
@@ -225,7 +235,8 @@ hint = label("▼ Khi log bảo nhấn Enter, bấm «Bắt đầu DFU»", 12, F
 tools = tk.Frame(root, bg=BG)
 tools.pack(pady=4)
 for text, cmd in (("⏎ Bắt đầu DFU", start_dfu),
-                  ("■ Dừng", stop), ("↺ Gỡ jailbreak", revert)):
+                  ("■ Dừng", stop), ("↺ Gỡ jailbreak", revert),
+                  ("⏏ Thoát Recovery", lambda: query(["irecovery", "-n"]))):
     button(tools, text, cmd).pack(side="left", padx=4)
 
 log = tk.Text(root, bg=CARD, fg=DIM, relief="flat", font=("Monospace", 9),

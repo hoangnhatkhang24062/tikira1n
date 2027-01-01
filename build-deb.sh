@@ -31,11 +31,11 @@ Categories=Utility;
 X
 cat > "$D/DEBIAN/control" <<X
 Package: tikira1n
-Version: 1.3
+Version: 1.4
 Architecture: $ARCH
 Maintainer: tikira1n
 Depends: python3, python3-tk, usbmuxd, pkexec
 Recommends: libimobiledevice-utils, irecovery
 Description: GUI cho palera1n v2.4 (palera1n, giay phep MIT)
 X
-dpkg-deb --root-owner-group --build "$D" "tikira1n_1.3_$ARCH.deb"
+dpkg-deb --root-owner-group --build "$D" "tikira1n_1.4_$ARCH.deb"
