@@ -1,8 +1,8 @@
 // dmg và iso có tên cố định; deb đổi theo phiên bản nên hỏi GitHub lấy link mới nhất.
 const downloadUrls = {
-    deb: 'https://github.com/hoangnhatkhang24062/tikira1n/releases/latest',
-    dmg: 'https://github.com/hoangnhatkhang24062/tikira1n/releases/latest/download/tikira1n.dmg',
-    iso: 'https://github.com/hoangnhatkhang24062/tikira1n/releases/latest/download/tikira1n.iso'
+    deb: 'https://github.com/tikira1n/tikira1n.github.io/releases/latest',
+    dmg: 'https://github.com/tikira1n/tikira1n.github.io/releases/latest/download/tikira1n.dmg',
+    iso: 'https://github.com/tikira1n/tikira1n.github.io/releases/latest/download/tikira1n.iso'
 };
 
 const scrollProgress = document.querySelector('#scroll-progress');
@@ -47,7 +47,7 @@ for (let i = 0; i < 32; i += 1) {
 }
 document.body.appendChild(snowfall);
 
-fetch('https://api.github.com/repos/hoangnhatkhang24062/tikira1n/releases/latest')
+fetch('https://api.github.com/repos/tikira1n/tikira1n.github.io/releases/latest')
     .then((response) => response.json())
     .then((release) => {
         const deb = release.assets.find((asset) => asset.name.endsWith('_amd64.deb'));
