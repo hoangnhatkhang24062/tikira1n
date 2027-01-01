@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090e17">
+    <meta name="description" content="tikira1n — công cụ jailbreak giao diện đồ họa dành cho thiết bị chip A8–A11." id="page-description">
+    <title>tikira1n — Jailbreak Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="scroll-progress" id="scroll-progress" role="progressbar" aria-label="Tiến độ cuộn trang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+    <div class="ambient-particles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="page">
+        <header class="header">
+            <a class="brand" href="#home" aria-label="tikira1n, về đầu trang">
+                <span class="brand-icon" aria-hidden="true"><img src="logo.svg" alt=""></span>
+                <span>tikira1n<span class="brand-dot">.</span></span>
+            </a>
+            <nav class="site-nav" aria-label="Điều hướng chính">
+                <a href="#downloads" data-i18n="navDownloads">Tải xuống</a>
+                <a href="#features" data-i18n="navFeatures">Tính năng</a>
+                <a href="#details" data-i18n="navDetails">Thông tin</a>
+            </nav>
+            <div class="header-actions">
+                <a class="header-link" href="https://github.com/hoangnhatkhang24062/tikira1n" data-i18n-html="githubLink">GitHub <span aria-hidden="true">↗</span></a>
+                <button class="music-toggle" type="button" aria-label="Bật nhạc nền" aria-pressed="false" title="Bật/tắt nhạc nền">
+                    <span aria-hidden="true">♫</span>
+                </button>
+                <input class="volume-control" type="range" min="0" max="100" value="35" aria-label="Âm lượng nhạc" title="Âm lượng nhạc">
+                <button class="language-toggle" type="button" aria-label="Switch to English" title="Switch language">EN</button>
+                <button class="theme-toggle" type="button" aria-label="Chuyển giao diện sáng" title="Đổi giao diện">
+                    <span class="theme-icon" aria-hidden="true">☀</span>
+                </button>
+            </div>
+        </header>
+
+        <main id="home" class="hero">
+            <div class="hero-content">
+                <div class="eyebrow"><span class="status-dot"></span> <span data-i18n-html="eyebrow">DỰA TRÊN PALERA1N <span class="eyebrow-divider">/</span> macOS & LINUX</span></div>
+                <h1 data-i18n-html="heroTitle">Jailbreak.<br><span>Đơn giản hơn.</span></h1>
+                <p class="intro" data-i18n-html="heroIntro">Gặp gỡ <strong>tikira1n</strong> — công cụ jailbreak với giao diện đồ họa đơn giản, dễ sử dụng dành cho thiết bị chip A8 – A11.</p>
+                <div class="actions">
+                    <a class="button button-primary" href="#downloads">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span data-i18n="heroDownload">Chọn bản tải xuống</span> <span aria-hidden="true">↓</span>
+                    </a>
+                    <a class="button button-secondary" href="https://github.com/hoangnhatkhang24062/tikira1n">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.12c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.61 1.21 3.25.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.49 0-1.21.44-2.21 1.15-2.99-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.11 2.94.72.78 1.15 1.78 1.15 2.99 0 4.26-2.61 5.2-5.1 5.48.4.35.76 1.02.76 2.06v3.1c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+                        <span data-i18n="heroSource">Xem mã nguồn</span>
+                    </a>
+                </div>
+                <p class="download-note" data-i18n-html="downloadNote">Chọn định dạng phù hợp bên dưới <span aria-hidden="true">·</span> Yêu cầu cáp USB</p>
+            </div>
+
+            <div class="visual" aria-hidden="true">
+                <div class="visual-glow"></div>
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="app-window">
+                    <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>tikira1n</span><span class="window-spacer"></span></div>
+                    <div class="window-content">
+                        <div class="app-symbol"><img src="logo.svg" alt=""></div>
+                        <div class="window-title">tikira1n</div>
+                        <div class="window-subtitle" data-i18n="windowSubtitle">Jailbreak, made simple.</div>
+                        <div class="window-line"></div>
+                        <div class="window-button"><span data-i18n="windowButton">macOS · Linux · ISO</span><span>↗</span></div>
+                    </div>
+                </div>
+                <div class="floating-tag"><span class="tag-icon">✦</span><span data-i18n-html="floatingTag">GIAO DIỆN<br><strong>Thân thiện</strong></span></div>
+            </div>
+        </main>
+
+        <section id="downloads" class="downloads" aria-labelledby="downloads-title">
+            <div class="downloads-heading">
+                <div>
+                    <div class="downloads-label"><span class="status-dot"></span> <span data-i18n="downloadsLabel">CẬP NHẬT & TẢI XUỐNG</span></div>
+                    <h2 id="downloads-title" data-i18n="downloadsTitle">Chọn phiên bản của bạn.</h2>
+                    <p data-i18n="downloadsDescription">Tải trực tiếp tệp cài đặt theo định dạng phù hợp với bạn.</p>
+                </div>
+                <span class="release-badge" data-i18n="releaseBadge">BẢN PHÁT HÀNH</span>
+            </div>
+            <div class="download-options">
+                <button class="download-option" type="button" data-format="deb">
+                    <span class="file-icon">↓</span><span><strong>Linux</strong><small data-i18n="debFile">Tệp .deb</small></span><span class="file-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="download-option" type="button" data-format="dmg">
+                    <span class="file-icon">↓</span><span><strong>macOS</strong><small data-i18n="dmgFile">Tệp .dmg</small></span><span class="file-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="download-option" type="button" data-format="iso">
+                    <span class="file-icon">↓</span><span><strong data-i18n="isoLabel">Ảnh đĩa</strong><small data-i18n="isoFile">Tệp .iso</small></span><span class="file-arrow" aria-hidden="true">↗</span>
+                </button>
+            </div>
+            <p class="download-status" id="download-status" role="status" data-i18n="downloadStatus">Các tệp đã sẵn sàng tải xuống.</p>
+        </section>
+
+        <section id="getting-started" class="guide" aria-labelledby="guide-title">
+            <div class="guide-heading">
+                <div>
+                    <div class="downloads-label"><span class="status-dot"></span> <span data-i18n="guideLabel">BẮT ĐẦU AN TOÀN</span></div>
+                    <h2 id="guide-title" data-i18n="guideTitle">Chuẩn bị cho hành trình của bạn.</h2>
+                    <p data-i18n="guideIntro">Một chút chuẩn bị giúp bạn hiểu rõ thiết bị, hạn chế rủi ro và chọn đúng tài liệu hướng dẫn.</p>
+                </div>
+                <span class="guide-mark" aria-hidden="true">01 <span>— 03</span></span>
+            </div>
+            <div class="guide-cards">
+                <article class="guide-card">
+                    <span class="guide-number">01</span><span class="guide-icon" aria-hidden="true">⌕</span>
+                    <h3 data-i18n="guideCard1Title">Kiểm tra thiết bị</h3>
+                    <p data-i18n="guideCard1Text">Xác nhận chính xác model, chip và phiên bản iOS/iPadOS. Khả năng tương thích có thể khác nhau giữa các thiết bị cùng thế hệ.</p>
+                </article>
+                <article class="guide-card guide-card-highlight">
+                    <span class="guide-number">02</span><span class="guide-icon" aria-hidden="true">▤</span>
+                    <h3 data-i18n="guideCard2Title">Sao lưu và chuẩn bị</h3>
+                    <p data-i18n="guideCard2Text">Sao lưu dữ liệu quan trọng trước khi bắt đầu, chuẩn bị cáp USB ổn định và máy Mac hoặc Linux có thể sử dụng.</p>
+                </article>
+                <article class="guide-card">
+                    <span class="guide-number">03</span><span class="guide-icon" aria-hidden="true">↗</span>
+                    <h3 data-i18n="guideCard3Title">Đọc hướng dẫn chính thức</h3>
+                    <p data-i18n="guideCard3Text">Đối chiếu thông tin tương thích và hướng dẫn phát hành palera1n mới nhất. Dừng lại nếu thiết bị hoặc phiên bản của bạn không được xác nhận hỗ trợ.</p>
+                </article>
+            </div>
+            <div class="guide-footnote"><span aria-hidden="true">✦</span> <p data-i18n="guideFootnote">Jailbreak có rủi ro và có thể ảnh hưởng đến dữ liệu, bảo mật hoặc khả năng cập nhật. Chỉ tiếp tục khi bạn hiểu rõ các bước và chấp nhận rủi ro.</p></div>
+        </section>
+
+        <section id="features" class="features" aria-labelledby="features-title">
+            <div class="features-heading">
+                <div>
+                    <div class="downloads-label"><span class="status-dot"></span> <span data-i18n="featuresLabel">ĐIỂM NỔI BẬT</span></div>
+                    <h2 id="features-title" data-i18n="featuresTitle">Thêm quyền kiểm soát, theo cách của bạn.</h2>
+                    <p data-i18n="featuresIntro">Các lựa chọn thực tế phụ thuộc vào thiết bị, cấu hình jailbreak và phiên bản công cụ.</p>
+                </div>
+                <span class="features-mark" aria-hidden="true">PALERA1N <span>·</span> TIKIRA1N</span>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="feature-icon" aria-hidden="true">⌘</span>
+                    <h3 data-i18n="featureShellTitle">Công cụ dành cho người dùng nâng cao</h3>
+                    <p data-i18n="featureShellText">Một số cấu hình có thể cung cấp quyền truy cập shell và tiện ích dòng lệnh. Hãy bật và sử dụng chúng theo hướng dẫn chính thức, vì dịch vụ mạng có thể làm tăng rủi ro bảo mật.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon feature-icon-packages" aria-hidden="true"><span>S</span><span>Z</span></span>
+                    <h3 data-i18n="featurePackagesTitle">Tùy chọn quản lý gói</h3>
+                    <p data-i18n="featurePackagesText">Sileo và Zebra là các trình quản lý gói phổ biến trong hệ sinh thái jailbreak; khả năng cài đặt tùy thuộc vào cấu hình và bản phát hành.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon" aria-hidden="true">✦</span>
+                    <h3 data-i18n="featureCustomizeTitle">Tùy biến thiết bị</h3>
+                    <p data-i18n="featureCustomizeText">Các gói và tiện ích tương thích có thể mở rộng lựa chọn tùy biến. Chỉ cài từ nguồn đáng tin cậy và kiểm tra khả năng tương thích trước.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon" aria-hidden="true">◫</span>
+                    <h3 data-i18n="featureModesTitle">Các chế độ môi trường</h3>
+                    <p data-i18n="featureModesText">Rootless hoặc rootful là những lựa chọn có thể khác nhau theo thiết bị và phiên bản. Hãy làm theo tài liệu của palera1n thay vì tự đổi cấu hình.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon" aria-hidden="true">⌁</span>
+                    <h3 data-i18n="featureOpenTitle">Mã nguồn mở</h3>
+                    <p data-i18n="featureOpenText">palera1n là dự án mã nguồn mở. Bạn có thể xem mã nguồn và thông tin phát hành trên kho GitHub chính thức của dự án.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon" aria-hidden="true">↻</span>
+                    <h3 data-i18n="featureUpdatesTitle">Theo dõi cập nhật</h3>
+                    <p data-i18n="featureUpdatesText">Khả năng tương thích thay đổi theo thời gian. Kiểm tra ghi chú phát hành mới nhất của palera1n trước khi bắt đầu hoặc cập nhật thiết bị.</p>
+                </article>
+            </div>
+            <p class="features-note" data-i18n="featuresNote">Các tính năng không được bảo đảm cho mọi thiết bị. tikira1n là giao diện hỗ trợ thao tác; hãy kiểm tra tài liệu và thông tin hỗ trợ chính thức của palera1n.</p>
+        </section>
+
+        <section id="details" class="details" aria-label="Thông tin hỗ trợ">
+            <div class="details-intro">
+                <div class="downloads-label"><span class="status-dot"></span> <span data-i18n="detailsLabel">THÔNG TIN HỖ TRỢ</span></div>
+                <h2 data-i18n="detailsTitle">Chuẩn bị trước khi bắt đầu.</h2>
+                <p data-i18n="detailsIntro">Jailbreak là quá trình khai thác lỗ hổng để cho phép chạy mã và thay đổi một số giới hạn phần mềm của hệ điều hành. Việc này khác với mở khóa mạng (unlock): jailbreak không tự mở khóa SIM hay bảo đảm thiết bị dùng được với mọi nhà mạng. tikira1n cung cấp giao diện đồ họa dựa trên palera1n để hỗ trợ thao tác trên macOS hoặc Linux.</p>
+                <p data-i18n="typesIntro">Các kiểu jailbreak khác nhau ở cách thiết bị hoạt động sau khi khởi động lại:</p>
+                <ul class="jailbreak-types">
+                    <li data-i18n-html="typeTethered"><strong>Tethered:</strong> cần máy tính hỗ trợ mỗi lần khởi động; nếu không, thiết bị có thể không khởi động bình thường.</li>
+                    <li data-i18n-html="typeSemiTethered"><strong>Semi-tethered:</strong> thiết bị vẫn khởi động được khi không có máy tính nhưng trở về trạng thái chưa jailbreak; cần kết nối máy tính để jailbreak lại. palera1n thuộc nhóm này.</li>
+                    <li data-i18n-html="typeUntethered"><strong>Untethered:</strong> trạng thái jailbreak vẫn được duy trì sau khi khởi động lại mà không cần chạy lại công cụ.</li>
+                    <li data-i18n-html="typeSemiUntethered"><strong>Semi-untethered:</strong> khởi động lại sẽ mất trạng thái jailbreak; có thể chạy lại ứng dụng trên thiết bị để kích hoạt lại, nhưng ứng dụng có thể cần được ký lại định kỳ.</li>
+                </ul>
+                <p data-i18n="compatibility">Danh sách công cụ và phiên bản firmware được hỗ trợ thay đổi theo thời gian. Cùng một phiên bản iOS/iPadOS có thể cho kết quả khác nhau tùy model, chip và phiên bản công cụ; bảng tương thích trên The Apple Wiki là tài liệu tham khảo, không thay thế hướng dẫn phát hành chính thức của palera1n.</p>
+                <p class="details-note" data-i18n-html="detailsNote">Jailbreak có thể ảnh hưởng đến bảo mật, độ ổn định và khả năng cập nhật của thiết bị. Hãy sao lưu dữ liệu, kiểm tra chính xác model cùng phiên bản hệ điều hành, chỉ tải từ nguồn đáng tin cậy và làm theo hướng dẫn phù hợp. <a href="https://theapplewiki.com/wiki/Jailbreak" target="_blank" rel="noopener noreferrer">Đọc thêm về các kiểu jailbreak và tình trạng hỗ trợ trên The Apple Wiki ↗</a></p>
+                <p class="source-credit" data-i18n-html="sourceCredit"><strong>Nguồn tham khảo:</strong> <a href="https://theapplewiki.com/wiki/Jailbreak" target="_blank" rel="noopener noreferrer">The Apple Wiki — Jailbreak</a>. Thông tin tương thích có thể thay đổi theo thiết bị, firmware và phiên bản công cụ.</p>
+            </div>
+            <div class="detail"><span class="detail-icon">⌘</span><div><span data-i18n="platformLabel">NỀN TẢNG</span><strong>macOS & Linux</strong></div></div>
+            <div class="detail"><span class="detail-icon">▣</span><div><span data-i18n="deviceLabel">THIẾT BỊ</span><strong data-i18n="deviceValue">Chip A8 – A11</strong></div></div>
+            <div class="detail"><span class="detail-icon">⌁</span><div><span data-i18n="connectionLabel">KẾT NỐI</span><strong data-i18n="connectionValue">Cáp USB</strong></div></div>
+        </section>
+        <footer><span data-i18n-html="footerProject">tikira1n <span class="footer-dot">●</span> Dựa trên palera1n</span><a href="https://github.com/hoangnhatkhang24062/tikira1n" data-i18n="footerLink">Được xây dựng trên GitHub ↗</a></footer>
+    </div>
+    <button class="back-to-top" type="button" aria-label="Lên đầu trang" title="Lên đầu trang" aria-hidden="true" tabindex="-1"><span aria-hidden="true">↑</span></button>
+</body>
+</html>
